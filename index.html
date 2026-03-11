@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alaa ❤️ Remas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial, sans-serif;
+overflow:hidden;
+text-align:center;
+}
+
+#bg{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+.content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+z-index:2;
+}
+
+.title{
+font-size:55px;
+color:#ff2e63;
+text-shadow:0 0 30px #ff2e63;
+}
+
+.date{
+font-size:22px;
+margin-top:10px;
+}
+
+.message{
+margin-top:20px;
+font-size:18px;
+width:320px;
+margin-left:auto;
+margin-right:auto;
+}
+
+#timer{
+margin-top:15px;
+font-size:22px;
+color:#ff4d88;
+}
+
+button{
+margin-top:25px;
+padding:12px 28px;
+background:#ff2e63;
+border:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+border-radius:12px;
+box-shadow:0 0 20px #ff2e63;
+}
+
+button:hover{
+background:#ff4d88;
+}
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+
+<h1 class="title">Alaa ❤️ Remas</h1>
+
+<p class="date">
+Our story started on<br>
+03 / 01 / 2025
+</p>
+
+<div id="timer"></div>
+
+<p class="message">
+Remas,<br>
+Since you came into my life,<br>
+everything feels brighter.<br>
+You are one of the most beautiful
+things that happened to me ❤️
+</p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+</div>
+
+<div id="bg"></div>
+
+<script>
+
+for(let i=0;i<250;i++){
+let star=document.createElement("div")
+star.className="star"
+star.style.top=Math.random()*100+"%"
+star.style.left=Math.random()*100+"%"
+star.style.opacity=Math.random()
+document.body.appendChild(star)
+}
+
+const scene=new THREE.Scene()
+
+const camera=new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+1000
+)
+
+const renderer=new THREE.WebGLRenderer({alpha:true})
+
+renderer.setSize(window.innerWidth,window.innerHeight)
+
+document.getElementById("bg").appendChild(renderer.domElement)
+
+const geometry=new THREE.TorusKnotGeometry(1,0.4,120,16)
+
+const material=new THREE.MeshStandardMaterial({
+color:0xff2e63,
+metalness:0.8,
+roughness:0.2
+})
+
+const heart=new THREE.Mesh(geometry,material)
+
+scene.add(heart)
+
+const light=new THREE.PointLight(0xffffff,2)
+light.position.set(5,5,5)
+scene.add(light)
+
+camera.position.z=4
+
+function animate(){
+requestAnimationFrame(animate)
+heart.rotation.x+=0.01
+heart.rotation.y+=0.02
+renderer.render(scene,camera)
+}
+
+animate()
+
+const startDate=new Date("2025-01-03")
+
+function updateTimer(){
+const now=new Date()
+const diff=now-startDate
+const days=Math.floor(diff/(1000*60*60*24))
+document.getElementById("timer").innerHTML=
+"We have been together for "+days+" days ❤️"
+}
+
+setInterval(updateTimer,1000)
+
+const music=new Audio()
+
+function playMusic(){
+music.src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3"
+music.play()
+}
+
+</script>
+
+</body>
+</html>
